@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroCognitiva | Helena Mata</title>
+
+<style>
+:root {
+  --green:#526b5b;
+  --light:#edf1e9;
+  --cream:#faf8f2;
+  --dark:#28372f;
+  --gold:#b69b6b;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--dark);
+}
+header {
+  background:var(--green);
+  color:white;
+  padding:42px 20px;
+  text-align:center;
+}
+header h1 {font-size:32px;margin:0 0 12px}
+header p {margin:0;line-height:1.6}
+main {max-width:950px;margin:auto;padding:25px 18px}
+.intro {
+  background:white;
+  padding:24px;
+  border-radius:15px;
+  margin-bottom:25px;
+  line-height:1.7;
+}
+h2 {color:var(--green)}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:16px;
+}
+.card {
+  background:white;
+  border-radius:15px;
+  padding:22px;
+  box-shadow:0 3px 15px #0000000b;
+}
+.card h3 {color:var(--green);margin-top:0}
+button {
+  background:var(--green);
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:12px 17px;
+  cursor:pointer;
+  margin-top:10px;
+  font-size:15px;
+}
+button:hover {background:var(--dark)}
+.result {
+  background:var(--light);
+  padding:15px;
+  border-radius:10px;
+  margin-top:12px;
+  line-height:1.6;
+}
+input {
+  padding:11px;
+  border:1px solid #ccc;
+  border-radius:7px;
+  width:100%;
+  margin:8px 0;
+  font-size:16px;
+}
+footer {
+  text-align:center;
+  padding:25px;
+  background:var(--light);
+  margin-top:35px;
+  line-height:1.7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>NeuroCognitiva</h1>
+<p>Estimulación y entrenamiento de funciones cognitivas</p>
+<p>Helena Mata | Psicología</p>
+</header>
+
+<main>
+
+<section class="intro">
+<h2>Entrenamiento cognitivo</h2>
+<p>
+Espacio de actividades diseñadas para estimular diferentes funciones cognitivas mediante ejercicios prácticos, dinámicos y adaptables.
+</p>
+<p><strong>Áreas de trabajo:</strong> memoria, atención, lenguaje, cálculo, funciones ejecutivas y orientación.</p>
+</section>
+
+<h2>Actividades cognitivas</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>1. Memoria</h3>
+<p>Observa las palabras durante unos segundos e intenta recordarlas.</p>
+<button onclick="mostrarPalabras()">Mostrar palabras</button>
+<div id="memoria" class="result">Aquí aparecerán las palabras.</div>
+<button onclick="ocultarPalabras()">Ocultar palabras</button>
+</div>
+
+<div class="card">
+<h3>2. Atención</h3>
+<p>Cuenta cuántas veces aparece la letra A en esta secuencia:</p>
+<div class="result" id="secuencia">M A R T A P L A S O A C</div>
+<input id="respuestaAtencion" type="number" placeholder="Escribe tu respuesta">
+<button onclick="comprobarAtencion()">Comprobar</button>
+<div id="resultadoAtencion"></div>
+</div>
+
+<div class="card">
+<h3>3. Lenguaje</h3>
+<p>Escribe cinco animales que recuerdes.</p>
+<input id="animales" type="text" placeholder="Ejemplo: perro, gato...">
+<button onclick="comprobarAnimales()">Revisar respuesta</button>
+<div id="resultadoAnimales"></div>
+</div>
+
+<div class="card">
+<h3>4. Cálculo</h3>
+<p>Resuelve la siguiente operación:</p>
+<h2>27 + 36 = ?</h2>
+<input id="calculo" type="number" placeholder="Tu respuesta">
+<button onclick="comprobarCalculo()">Comprobar</button>
+<div id="resultadoCalculo"></div>
+</div>
+
+<div class="card">
+<h3>5. Funciones ejecutivas</h3>
+<p>Ordena mentalmente los pasos para preparar una taza de té.</p>
+<button onclick="mostrarSecuencia()">Ver actividad</button>
+<div id="ejecutivas"></div>
+</div>
+
+<div class="card">
+<h3>6. Orientación</h3>
+<p>Responde las siguientes preguntas:</p>
+<p>¿En qué año estamos?</p>
+<input id="anio" type="number" placeholder="Año">
+<p>¿En qué mes estamos?</p>
+<input id="mes" type="text" placeholder="Mes">
+<button onclick="comprobarOrientacion()">Comprobar</button>
+<div id="resultadoOrientacion"></div>
+</div>
+
+</div>
+
+<section class="intro" style="margin-top:30px">
+<h2>Recomendaciones clínicas</h2>
+<ul>
+<li>Adaptar la dificultad a las capacidades de cada persona.</li>
+<li>Respetar los tiempos de respuesta.</li>
+<li>Evitar generar frustración durante las actividades.</li>
+<li>Registrar observaciones clínicas por separado.</li>
+<li>Considerar escolaridad, contexto y condiciones individuales.</li>
+</ul>
+<p><strong>Nota:</strong> Estas actividades son ejercicios de estimulación cognitiva. No constituyen pruebas neuropsicológicas estandarizadas ni permiten establecer diagnósticos.</p>
+</section>
+
+</main>
+
+<footer>
+<strong>NeuroCognitiva</strong><br>
+Helena Mata | Psicología<br>
+Material de estimulación cognitiva
+</footer>
+
+<script>
+const palabras = ["Luna", "Mesa", "Río", "Flor", "Libro", "Perro"];
+
+function mostrarPalabras() {
+ document.getElementById("memoria").textContent = palabras.join(" · ");
+}
+
+function ocultarPalabras() {
+ document.getElementById("memoria").textContent = "Intenta recordar las seis palabras.";
+}
+
+function comprobarAtencion() {
+ const respuesta = document.getElementById("respuestaAtencion").value;
+ document.getElementById("resultadoAtencion").textContent =
+ respuesta === "4" ? "¡Correcto! Hay cuatro letras A." : "Inténtalo nuevamente. Cuenta con calma.";
+}
+
+function comprobarAnimales() {
+ const texto = document.getElementById("animales").value.trim();
+ const lista = texto.split(",").map(x => x.trim()).filter(Boolean);
+ document.getElementById("resultadoAnimales").textContent =
+ "Has escrito " + lista.length + " respuestas. Revisa si todos son animales.";
+}
+
+function comprobarCalculo() {
+ const respuesta = document.getElementById("calculo").value;
+ document.getElementById("resultadoCalculo").textContent =
+ respuesta === "63" ? "¡Correcto! 27 + 36 = 63." : "Vuelve a intentarlo.";
+}
+
+function mostrarSecuencia() {
+ document.getElementById("ejecutivas").innerHTML =
+ '<div class="result">1. Calentar el agua.<br>2. Colocar la bolsita de té en una taza.<br>3. Verter el agua caliente.<br>4. Esperar unos minutos.<br>5. Retirar la bolsita y servir.</div>';
+}
+
+function comprobarOrientacion() {
+ const anio = document.getElementById("anio").value;
+ const mes = document.getElementById("mes").value.trim().toLowerCase();
+ const fecha = new Date();
+ const anioCorrecto = fecha.getFullYear();
+ const mesCorrecto = fecha.toLocaleDateString("es-MX",{month:"long"}).toLowerCase();
+
+ document.getElementById("resultadoOrientacion").textContent =
+ "Año: " + (Number(anio) === anioCorrecto ? "correcto." : "revisar respuesta.") +
+ " Mes: " + (mes === mesCorrecto ? "correcto." : "revisar respuesta.");
+}
+</script>
+
+</body>
+</html>

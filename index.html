@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>NeuroCognitiva | Helena Mata</title>
 
 <style>
@@ -31,21 +30,12 @@ header {
   text-align:center;
 }
 
-header h1 {
-  font-size:32px;
-  margin:0 0 12px;
-}
+header h1 {font-size:32px;margin:0 0 12px}
+header p {margin:0;line-height:1.6}
 
-header p {
-  margin:0;
-  line-height:1.6;
-}
+main {max-width:1000px;margin:auto;padding:25px 18px}
 
-main {
-  max-width:950px;
-  margin:auto;
-  padding:25px 18px;
-}
+h2 {color:var(--green)}
 
 .intro {
   background:white;
@@ -55,11 +45,9 @@ main {
   line-height:1.7;
 }
 
-h2 {color:var(--green)}
-
 .grid {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
   gap:16px;
 }
 
@@ -70,10 +58,7 @@ h2 {color:var(--green)}
   box-shadow:0 3px 15px #0000000b;
 }
 
-.card h3 {
-  color:var(--green);
-  margin-top:0;
-}
+.card h3 {color:var(--green);margin-top:0}
 
 button {
   background:var(--green);
@@ -89,14 +74,21 @@ button {
 button:hover {background:var(--dark)}
 
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible {
   outline:3px solid var(--gold);
   outline-offset:3px;
 }
 
-button:disabled {
-  opacity:.55;
-  cursor:not-allowed;
+input, select {
+  padding:11px;
+  border:1px solid #ccc;
+  border-radius:7px;
+  width:100%;
+  margin:8px 0;
+  font-size:16px;
+  background:white;
+  color:var(--dark);
 }
 
 .result {
@@ -108,34 +100,33 @@ button:disabled {
   overflow-wrap:anywhere;
 }
 
-input {
-  padding:11px;
-  border:1px solid #ccc;
-  border-radius:7px;
-  width:100%;
-  margin:8px 0;
-  font-size:16px;
-}
-
-.memory-section {
-  margin:35px 0;
-}
-
-.memory-section > p {
-  line-height:1.7;
+.level-box {
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  margin:20px 0;
+  line-height:1.6;
+  border-left:4px solid var(--gold);
 }
 
 .memory-card {
   border-top:4px solid var(--gold);
 }
 
-.memory-card .result {
-  min-height:45px;
+.memory-card label {
+  display:block;
+  margin:10px 0;
 }
 
-.score {
-  color:var(--green);
-  font-weight:bold;
+.memory-card input[type="checkbox"] {
+  width:auto;
+  margin-right:8px;
+}
+
+.small-note {
+  font-size:13px;
+  color:#58675e;
+  line-height:1.6;
 }
 
 footer {
@@ -167,12 +158,10 @@ footer {
 
 <section class="intro">
 <h2>Entrenamiento cognitivo</h2>
-
 <p>
 Espacio de actividades diseñadas para estimular diferentes funciones
 cognitivas mediante ejercicios prácticos, dinámicos y adaptables.
 </p>
-
 <p>
 <strong>Áreas de trabajo:</strong>
 memoria, atención, lenguaje, cálculo,
@@ -180,64 +169,62 @@ funciones ejecutivas y orientación.
 </p>
 </section>
 
-
-<!-- MÓDULO DE MEMORIA -->
-
-<section class="memory-section">
+<!-- MEMORIA -->
 
 <h2>1. Memoria</h2>
 
 <p>
-Actividades para trabajar diferentes procesos de memoria:
+Actividades para estimular diferentes procesos de memoria:
 codificación, almacenamiento, evocación y reconocimiento.
 </p>
 
+<div class="level-box">
+<strong>Selecciona el nivel de dificultad:</strong>
+
+<select id="nivel" onchange="cambiarNivel()">
+<option value="basico">Básico</option>
+<option value="intermedio" selected>Intermedio</option>
+<option value="avanzado">Avanzado</option>
+</select>
+
+<div id="descripcionNivel">
+Nivel intermedio: ejercicios con mayor cantidad de información
+y menor apoyo.
+</div>
+</div>
+
 <div class="grid">
 
-<!-- ACTIVIDAD 1 -->
+<!-- MEMORIA INMEDIATA -->
 
 <div class="card memory-card">
-
 <h3>1. Memoria inmediata</h3>
 
 <p>
-Observa las palabras e intenta recordar tantas como puedas.
-Después, ocúltalas y escribe las que recuerdes.
+Observa las palabras. Después ocúltalas e intenta recordar
+tantas como puedas.
 </p>
 
-<button onclick="mostrarListaMemoria()">
-Mostrar palabras
-</button>
+<button onclick="iniciarMemoria()">Mostrar palabras</button>
+<button onclick="ocultarMemoria()">Ocultar palabras</button>
 
-<button onclick="ocultarListaMemoria()">
-Ocultar palabras
-</button>
-
-<div id="listaMemoria" class="result">
+<div id="palabrasMemoria" class="result" aria-live="polite">
 Las palabras aparecerán aquí.
 </div>
 
-<input
-id="respuestaMemoria"
-type="text"
-placeholder="Escribe las palabras separadas por comas"
->
+<input id="respuestaMemoria"
+placeholder="Escribe las palabras separadas por comas">
 
-<button onclick="evaluarMemoria()">
-Comprobar recuerdo
-</button>
+<button onclick="evaluarMemoria()">Comprobar recuerdo</button>
 
 <div id="resultadoMemoria" class="result" aria-live="polite">
 Tu resultado aparecerá aquí.
 </div>
-
 </div>
 
-
-<!-- ACTIVIDAD 2 -->
+<!-- MEMORIA DE TRABAJO -->
 
 <div class="card memory-card">
-
 <h3>2. Memoria de trabajo</h3>
 
 <p>
@@ -245,357 +232,201 @@ Observa la secuencia numérica e intenta reproducirla
 en el mismo orden.
 </p>
 
-<button onclick="iniciarDigitos()">
-Mostrar secuencia
-</button>
+<button onclick="iniciarDigitos()">Mostrar secuencia</button>
+<button onclick="ocultarDigitos()">Ocultar secuencia</button>
 
-<div id="digitos" class="result">
+<div id="secuenciaDigitos" class="result">
 Secuencia pendiente.
 </div>
 
-<input
-id="respuestaDigitos"
-type="text"
-placeholder="Escribe los números en orden"
->
+<input id="respuestaDigitos"
+placeholder="Escribe los números en orden">
 
-<button onclick="evaluarDigitos()">
-Comprobar
-</button>
+<button onclick="evaluarDigitos()">Comprobar</button>
 
 <div id="resultadoDigitos" class="result" aria-live="polite">
 Tu resultado aparecerá aquí.
 </div>
-
 </div>
 
-
-<!-- ACTIVIDAD 3 -->
+<!-- MEMORIA ASOCIATIVA -->
 
 <div class="card memory-card">
-
 <h3>3. Memoria asociativa</h3>
 
 <p>
-Relaciona mentalmente cada palabra con su pareja.
-Después intenta recordar las asociaciones.
+Relaciona mentalmente las palabras.
+Después intenta recordar sus asociaciones.
 </p>
 
-<button onclick="mostrarParejas()">
-Mostrar parejas
-</button>
+<button onclick="iniciarAsociaciones()">Mostrar parejas</button>
+<button onclick="ocultarAsociaciones()">Ocultar parejas</button>
 
-<button onclick="ocultarParejas()">
-Ocultar parejas
-</button>
-
-<div id="parejas" class="result">
+<div id="parejasMemoria" class="result">
 Las parejas aparecerán aquí.
 </div>
 
-<p>¿Qué palabra estaba relacionada con SOL?</p>
+<div id="preguntasAsociaciones"></div>
 
-<input
-id="asociacion1"
-type="text"
-placeholder="Primera respuesta"
->
+<button onclick="evaluarAsociaciones()">Comprobar asociaciones</button>
 
-<p>¿Qué palabra estaba relacionada con LLAVE?</p>
-
-<input
-id="asociacion2"
-type="text"
-placeholder="Segunda respuesta"
->
-
-<p>¿Qué palabra estaba relacionada con LIBRO?</p>
-
-<input
-id="asociacion3"
-type="text"
-placeholder="Tercera respuesta"
->
-
-<button onclick="evaluarParejas()">
-Comprobar asociaciones
-</button>
-
-<div id="resultadoParejas" class="result" aria-live="polite">
+<div id="resultadoAsociaciones" class="result" aria-live="polite">
 Tu resultado aparecerá aquí.
 </div>
-
 </div>
 
-
-<!-- ACTIVIDAD 4 -->
+<!-- MEMORIA EPISÓDICA -->
 
 <div class="card memory-card">
-
 <h3>4. Memoria episódica</h3>
 
 <p>
-Lee atentamente la siguiente historia.
-Después intenta recordar sus detalles.
+Lee la historia e intenta recordar sus detalles.
+Después ocúltala y responde.
 </p>
 
-<button onclick="mostrarHistoria()">
-Leer historia
-</button>
+<button onclick="iniciarHistoria()">Leer historia</button>
+<button onclick="ocultarHistoria()">Ocultar historia</button>
 
-<div id="historia" class="result">
+<div id="textoHistoria" class="result">
 La historia aparecerá aquí.
 </div>
 
-<button onclick="ocultarHistoria()">
-Ocultar historia
-</button>
+<div id="preguntasHistoria"></div>
 
-<p>¿Cómo se llamaba la protagonista?</p>
-
-<input id="historia1" type="text" placeholder="Nombre">
-
-<p>¿A dónde fue?</p>
-
-<input id="historia2" type="text" placeholder="Lugar">
-
-<p>¿Qué compró?</p>
-
-<input id="historia3" type="text" placeholder="Objeto">
-
-<button onclick="evaluarHistoria()">
-Comprobar recuerdo
-</button>
+<button onclick="evaluarHistoria()">Comprobar recuerdo</button>
 
 <div id="resultadoHistoria" class="result" aria-live="polite">
 Tu resultado aparecerá aquí.
 </div>
-
 </div>
 
-
-<!-- ACTIVIDAD 5 -->
+<!-- RECONOCIMIENTO -->
 
 <div class="card memory-card">
-
 <h3>5. Memoria de reconocimiento</h3>
 
 <p>
-Observa los siguientes elementos.
-Después identifica cuáles aparecieron originalmente.
+Observa los elementos y después identifica cuáles
+aparecieron originalmente.
 </p>
 
-<button onclick="mostrarReconocimiento()">
-Mostrar elementos
-</button>
-
-<button onclick="ocultarReconocimiento()">
-Ocultar elementos
-</button>
+<button onclick="iniciarReconocimiento()">Mostrar elementos</button>
+<button onclick="ocultarReconocimiento()">Ocultar elementos</button>
 
 <div id="elementosReconocimiento" class="result">
 Elementos pendientes.
 </div>
 
-<p>
-Selecciona los elementos que recuerdes haber visto:
-</p>
+<p>Selecciona los elementos que recuerdes:</p>
 
 <div id="opcionesReconocimiento" class="result">
 Primero muestra los elementos.
 </div>
 
-<button onclick="evaluarReconocimiento()">
-Comprobar selección
-</button>
+<button onclick="evaluarReconocimiento()">Comprobar selección</button>
 
 <div id="resultadoReconocimiento" class="result" aria-live="polite">
 Tu resultado aparecerá aquí.
 </div>
-
 </div>
 
-
-<!-- ACTIVIDAD 6 -->
+<!-- MEMORIA SEMÁNTICA -->
 
 <div class="card memory-card">
-
 <h3>6. Memoria semántica</h3>
 
 <p>
-Observa las categorías y escribe tres elementos
-pertenecientes a cada una.
+Escribe elementos pertenecientes a las categorías propuestas.
+Separa tus respuestas mediante comas.
 </p>
 
-<p><strong>Frutas:</strong></p>
+<div id="categoriasSemanticas"></div>
 
-<input id="frutas" type="text" placeholder="Ejemplo: manzana, pera...">
+<button onclick="iniciarSemantica()">Mostrar categorías</button>
+<button onclick="evaluarSemantica()">Comprobar respuestas</button>
 
-<p><strong>Medios de transporte:</strong></p>
-
-<input id="transportes" type="text" placeholder="Ejemplo: automóvil, tren...">
-
-<p><strong>Instrumentos musicales:</strong></p>
-
-<input id="instrumentos" type="text" placeholder="Ejemplo: piano, guitarra...">
-
-<button onclick="evaluarCategorias()">
-Comprobar respuestas
-</button>
-
-<div id="resultadoCategorias" class="result" aria-live="polite">
+<div id="resultadoSemantica" class="result" aria-live="polite">
 Tu resultado aparecerá aquí.
 </div>
-
 </div>
 
 </div>
-</section>
-
 
 <!-- ATENCIÓN -->
 
-<h2>2. Atención</h2>
+<h2 style="margin-top:35px">2. Atención</h2>
 
 <div class="grid">
-
 <div class="card">
-
 <h3>Atención selectiva</h3>
-
-<p>
-Cuenta cuántas veces aparece la letra A:
-</p>
-
-<div class="result">
-M A R T A P L A S O A C
-</div>
-
+<p>Cuenta cuántas veces aparece la letra A:</p>
+<div class="result">M A R T A P L A S O A C</div>
 <input id="respuestaAtencion" type="number" placeholder="Tu respuesta">
-
-<button onclick="comprobarAtencion()">
-Comprobar
-</button>
-
+<button onclick="comprobarAtencion()">Comprobar</button>
 <div id="resultadoAtencion" class="result" aria-live="polite"></div>
-
 </div>
-
 </div>
-
 
 <!-- LENGUAJE -->
 
-<h2>3. Lenguaje</h2>
+<h2 style="margin-top:35px">3. Lenguaje</h2>
 
 <div class="grid">
-
 <div class="card">
-
 <h3>Fluidez verbal</h3>
-
-<p>
-Escribe cinco animales que recuerdes.
-</p>
-
-<input id="animales" type="text" placeholder="Perro, gato...">
-
-<button onclick="comprobarAnimales()">
-Revisar respuesta
-</button>
-
+<p>Escribe cinco animales que recuerdes.</p>
+<input id="animales" placeholder="Perro, gato...">
+<button onclick="comprobarAnimales()">Revisar respuesta</button>
 <div id="resultadoAnimales" class="result" aria-live="polite"></div>
-
 </div>
-
 </div>
-
 
 <!-- CÁLCULO -->
 
-<h2>4. Cálculo</h2>
+<h2 style="margin-top:35px">4. Cálculo</h2>
 
 <div class="grid">
-
 <div class="card">
-
 <h3>Operaciones aritméticas</h3>
-
 <p>Resuelve la siguiente operación:</p>
-
 <h2>27 + 36 = ?</h2>
-
 <input id="calculo" type="number" placeholder="Tu respuesta">
-
-<button onclick="comprobarCalculo()">
-Comprobar
-</button>
-
+<button onclick="comprobarCalculo()">Comprobar</button>
 <div id="resultadoCalculo" class="result" aria-live="polite"></div>
-
 </div>
-
 </div>
-
 
 <!-- FUNCIONES EJECUTIVAS -->
 
-<h2>5. Funciones ejecutivas</h2>
+<h2 style="margin-top:35px">5. Funciones ejecutivas</h2>
 
 <div class="grid">
-
 <div class="card">
-
 <h3>Planificación</h3>
-
-<p>
-Ordena mentalmente los pasos para preparar una taza de té.
-</p>
-
-<button onclick="mostrarSecuencia()">
-Ver actividad
-</button>
-
+<p>Ordena mentalmente los pasos para preparar una taza de té.</p>
+<button onclick="mostrarSecuencia()">Ver actividad</button>
 <div id="ejecutivas" class="result" aria-live="polite"></div>
-
 </div>
-
 </div>
-
 
 <!-- ORIENTACIÓN -->
 
-<h2>6. Orientación</h2>
+<h2 style="margin-top:35px">6. Orientación</h2>
 
 <div class="grid">
-
 <div class="card">
-
 <h3>Orientación temporal</h3>
-
 <p>¿En qué año estamos?</p>
-
 <input id="anio" type="number" placeholder="Año">
-
 <p>¿En qué mes estamos?</p>
-
-<input id="mes" type="text" placeholder="Mes">
-
-<button onclick="comprobarOrientacion()">
-Comprobar
-</button>
-
+<input id="mes" placeholder="Mes">
+<button onclick="comprobarOrientacion()">Comprobar</button>
 <div id="resultadoOrientacion" class="result" aria-live="polite"></div>
-
+</div>
 </div>
 
-</div>
-
-
-<!-- RECOMENDACIONES -->
-
-<section class="intro" style="margin-top:30px">
-
+<section class="intro" style="margin-top:35px">
 <h2>Recomendaciones clínicas</h2>
 
 <ul>
@@ -604,18 +435,18 @@ Comprobar
 <li>Evitar generar frustración durante las actividades.</li>
 <li>Registrar observaciones clínicas por separado.</li>
 <li>Considerar escolaridad, contexto y condiciones individuales.</li>
+<li>Permitir pausas cuando sean necesarias.</li>
 </ul>
 
 <p>
 <strong>Nota:</strong> Estas actividades son ejercicios de estimulación
-cognitiva. No constituyen pruebas neuropsicológicas estandarizadas
-ni permiten establecer diagnósticos.
+cognitiva. No constituyen pruebas neuropsicológicas estandarizadas,
+no cuentan con baremos normativos y no permiten establecer diagnósticos.
+Los resultados son puntuaciones internas de cada ejercicio.
 </p>
-
 </section>
 
 </main>
-
 
 <footer>
 <strong>NeuroCognitiva</strong><br>
@@ -623,330 +454,438 @@ Helena Mata | Psicología<br>
 Material de estimulación cognitiva
 </footer>
 
-
 <script>
 
-// =====================================
-// 1. MEMORIA INMEDIATA
-// =====================================
+// ======================================
+// CONFIGURACIÓN DE NIVELES
+// ======================================
 
-const palabras = [
-"Luna", "Mesa", "Río", "Flor",
-"Libro", "Perro", "Nube", "Llave"
-];
+let nivelActual = "intermedio";
 
-function mostrarListaMemoria() {
- document.getElementById("listaMemoria").textContent =
- palabras.join(" · ");
+const niveles = {
+ basico: {
+  descripcion: "Nivel básico: menor cantidad de información y ejercicios con apoyo.",
+  palabras: ["Luna","Mesa","Flor","Perro"],
+  digitos: ["4","8","2"],
+  parejas: [
+   ["SOL","CALOR"],
+   ["LLAVE","PUERTA"]
+  ],
+  historia: {
+   texto: "Ana fue al parque el lunes por la mañana. Llevó una pelota roja y se sentó bajo un árbol.",
+   preguntas: [
+    {pregunta:"¿Cómo se llamaba la protagonista?",respuesta:"Ana"},
+    {pregunta:"¿A dónde fue?",respuesta:"parque"},
+    {pregunta:"¿Qué objeto llevó?",respuesta:"pelota"}
+   ]
+  },
+  reconocimiento: ["Manzana","Reloj","Montaña"],
+  distractores: ["Avión","Espejo"],
+  categorias: [
+   {nombre:"Frutas",correctas:["manzana","pera","plátano","platano","naranja","uva","mango","fresa"]}
+  ],
+  minimo:2
+ },
+
+ intermedio: {
+  descripcion: "Nivel intermedio: mayor cantidad de información y menor apoyo.",
+  palabras: ["Luna","Mesa","Río","Flor","Libro","Perro"],
+  digitos: ["4","8","2","7","1"],
+  parejas: [
+   ["SOL","CALOR"],
+   ["LLAVE","PUERTA"],
+   ["LIBRO","LECTURA"]
+  ],
+  historia: {
+   texto: "María salió de su casa el sábado por la mañana. Caminó hasta el mercado del centro y compró tres manzanas. Después regresó a casa para preparar el desayuno.",
+   preguntas: [
+    {pregunta:"¿Cómo se llamaba la protagonista?",respuesta:"María"},
+    {pregunta:"¿A dónde fue?",respuesta:"mercado"},
+    {pregunta:"¿Qué compró?",respuesta:"manzanas"}
+   ]
+  },
+  reconocimiento: ["Manzana","Reloj","Montaña","Zapato"],
+  distractores: ["Avión","Espejo","Camisa","Teléfono"],
+  categorias: [
+   {nombre:"Frutas",correctas:["manzana","pera","plátano","platano","naranja","uva","mango","fresa"]},
+   {nombre:"Transportes",correctas:["automóvil","automovil","coche","tren","avión","avion","autobús","autobus","bicicleta","barco"]}
+  ],
+  minimo:3
+ },
+
+ avanzado: {
+  descripcion: "Nivel avanzado: mayor cantidad de información y recuperación con interferencia.",
+  palabras: ["Luna","Mesa","Río","Flor","Libro","Perro","Nube","Llave","Puente","Reloj"],
+  digitos: ["8","3","6","1","9","4","2"],
+  parejas: [
+   ["SOL","CALOR"],
+   ["LLAVE","PUERTA"],
+   ["LIBRO","LECTURA"],
+   ["NIEVE","FRÍO"]
+  ],
+  historia: {
+   texto: "El miércoles por la tarde, Roberto salió de su oficina y caminó hasta la estación. Allí encontró a su amiga Laura. Juntos tomaron un tren hacia el museo de ciencias, donde visitaron una exposición sobre astronomía. Antes de regresar, compraron dos boletos para una función de teatro del viernes.",
+   preguntas: [
+    {pregunta:"¿Qué día ocurrió la historia?",respuesta:"miércoles"},
+    {pregunta:"¿Cómo se llamaba el protagonista?",respuesta:"Roberto"},
+    {pregunta:"¿A dónde fueron?",respuesta:"museo"},
+    {pregunta:"¿Qué tema tenía la exposición?",respuesta:"astronomía"},
+    {pregunta:"¿Para qué día compraron los boletos?",respuesta:"viernes"}
+   ]
+  },
+  reconocimiento: ["Manzana","Reloj","Montaña","Zapato","Guitarra"],
+  distractores: ["Avión","Espejo","Camisa","Teléfono","Ventana","Taza"],
+  categorias: [
+   {nombre:"Frutas",correctas:["manzana","pera","plátano","platano","naranja","uva","mango","fresa"]},
+   {nombre:"Transportes",correctas:["automóvil","automovil","coche","tren","avión","avion","autobús","autobus","bicicleta","barco"]},
+   {nombre:"Instrumentos musicales",correctas:["piano","guitarra","violín","violin","batería","bateria","flauta","trompeta","arpa"]}
+  ],
+  minimo:4
+ }
+};
+
+function cambiarNivel() {
+ nivelActual = document.getElementById("nivel").value;
+
+ document.getElementById("descripcionNivel").textContent =
+ niveles[nivelActual].descripcion;
+
+ limpiarResultados();
 }
 
-function ocultarListaMemoria() {
- document.getElementById("listaMemoria").textContent =
- "Intenta recordar las ocho palabras.";
+function limpiarResultados() {
+ const ids = [
+  "resultadoMemoria",
+  "resultadoDigitos",
+  "resultadoAsociaciones",
+  "resultadoHistoria",
+  "resultadoReconocimiento",
+  "resultadoSemantica"
+ ];
+
+ ids.forEach(id => {
+  document.getElementById(id).textContent =
+  "Selecciona una actividad para comenzar.";
+ });
+
+ document.getElementById("palabrasMemoria").textContent =
+ "Las palabras aparecerán aquí.";
+
+ document.getElementById("secuenciaDigitos").textContent =
+ "Secuencia pendiente.";
+
+ document.getElementById("parejasMemoria").textContent =
+ "Las parejas aparecerán aquí.";
+
+ document.getElementById("textoHistoria").textContent =
+ "La historia aparecerá aquí.";
+
+ document.getElementById("elementosReconocimiento").textContent =
+ "Elementos pendientes.";
+
+ document.getElementById("opcionesReconocimiento").textContent =
+ "Primero muestra los elementos.";
+
+ document.getElementById("preguntasAsociaciones").innerHTML = "";
+ document.getElementById("preguntasHistoria").innerHTML = "";
+ document.getElementById("categoriasSemanticas").innerHTML = "";
+
+ document.getElementById("respuestaMemoria").value = "";
+ document.getElementById("respuestaDigitos").value = "";
+}
+
+// ======================================
+// 1. MEMORIA INMEDIATA
+// ======================================
+
+function iniciarMemoria() {
+ const palabras = niveles[nivelActual].palabras;
+
+ document.getElementById("palabrasMemoria").textContent =
+ palabras.join(" · ");
+
+ document.getElementById("respuestaMemoria").value = "";
+ document.getElementById("resultadoMemoria").textContent =
+ "Observa las palabras. Después pulsa ocultar e intenta recordarlas.";
+}
+
+function ocultarMemoria() {
+ document.getElementById("palabrasMemoria").textContent =
+ "Intenta recordar todas las palabras.";
+}
+
+function normalizar(texto) {
+ return texto.trim().toLowerCase();
 }
 
 function evaluarMemoria() {
+ const palabras = niveles[nivelActual].palabras;
 
- const respuesta = document
- .getElementById("respuestaMemoria")
- .value
- .toLowerCase()
- .split(",")
- .map(x => x.trim())
+ const respuestas = document.getElementById("respuestaMemoria")
+ .value.split(",")
+ .map(normalizar)
  .filter(Boolean);
 
- const correctas = respuesta.filter(
- palabra => palabras.some(
- original => original.toLowerCase() === palabra
- )
- );
-
- const unicas = [...new Set(correctas)];
+ const correctas = [...new Set(respuestas.filter(
+  respuesta => palabras.some(p => normalizar(p) === respuesta)
+ ))];
 
  document.getElementById("resultadoMemoria").textContent =
- "Recordaste " + unicas.length + " de 8 palabras. " +
- "Palabras recordadas: " + (unicas.join(", ") || "ninguna") + ".";
+ "Resultado: " + correctas.length + " de " +
+ palabras.length + " palabras recordadas.";
 }
 
-
-// =====================================
+// ======================================
 // 2. MEMORIA DE TRABAJO
-// =====================================
-
-let secuenciaDigitos = ["4","8","2","7","1","5"];
+// ======================================
 
 function iniciarDigitos() {
+ const digitos = niveles[nivelActual].digitos;
 
- document.getElementById("digitos").textContent =
- secuenciaDigitos.join(" - ");
+ document.getElementById("secuenciaDigitos").textContent =
+ digitos.join(" - ");
 
  document.getElementById("respuestaDigitos").value = "";
 
  document.getElementById("resultadoDigitos").textContent =
- "Observa la secuencia y después intenta reproducirla.";
+ "Observa la secuencia e intenta reproducirla.";
+}
+
+function ocultarDigitos() {
+ document.getElementById("secuenciaDigitos").textContent =
+ "Escribe los números que recuerdes.";
 }
 
 function evaluarDigitos() {
+ const digitos = niveles[nivelActual].digitos.join("");
 
- const respuesta = document
- .getElementById("respuestaDigitos")
- .value
- .replace(/\s/g,"")
- .replace(/-/g,"");
-
- const correcta = secuenciaDigitos.join("");
+ const respuesta = document.getElementById("respuestaDigitos")
+ .value.replace(/[\s-]/g,"");
 
  document.getElementById("resultadoDigitos").textContent =
- respuesta === correcta
- ? "¡Correcto! Reprodujiste toda la secuencia."
- : "La secuencia tenía " + secuenciaDigitos.length +
- " dígitos. Intenta nuevamente.";
+ respuesta === digitos
+ ? "¡Excelente! Reprodujiste toda la secuencia."
+ : "La secuencia tenía " + digitos.length +
+ " dígitos. Puedes intentarlo nuevamente.";
 }
 
-
-// =====================================
+// ======================================
 // 3. MEMORIA ASOCIATIVA
-// =====================================
+// ======================================
 
-const asociaciones = [
- ["SOL","CALOR"],
- ["LLAVE","PUERTA"],
- ["LIBRO","LECTURA"]
-];
+function iniciarAsociaciones() {
+ const parejas = niveles[nivelActual].parejas;
 
-function mostrarParejas() {
+ document.getElementById("parejasMemoria").innerHTML =
+ parejas.map(p => p[0] + " — " + p[1]).join("<br>");
 
- document.getElementById("parejas").innerHTML =
- asociaciones.map(
- pareja => pareja[0] + " — " + pareja[1]
- ).join("<br>");
+ document.getElementById("preguntasAsociaciones").innerHTML =
+ parejas.map((p,i) =>
+  "<p>¿Qué palabra estaba relacionada con " + p[0] + "?</p>" +
+  '<input id="asociacion' + i + '" placeholder="Tu respuesta">'
+ ).join("");
+
+ document.getElementById("resultadoAsociaciones").textContent =
+ "Observa las parejas y después ocúltalas.";
 }
 
-function ocultarParejas() {
-
- document.getElementById("parejas").textContent =
+function ocultarAsociaciones() {
+ document.getElementById("parejasMemoria").textContent =
  "Recuerda las asociaciones.";
 }
 
-function evaluarParejas() {
-
- const respuestas = [
- document.getElementById("asociacion1").value,
- document.getElementById("asociacion2").value,
- document.getElementById("asociacion3").value
- ].map(x => x.trim().toLowerCase());
-
+function evaluarAsociaciones() {
+ const parejas = niveles[nivelActual].parejas;
  let puntos = 0;
 
- asociaciones.forEach((pareja,i) => {
- if(respuestas[i] === pareja[1].toLowerCase()) {
- puntos++;
- }
+ parejas.forEach((p,i) => {
+  const campo = document.getElementById("asociacion" + i);
+  if(campo && normalizar(campo.value) === normalizar(p[1])) {
+   puntos++;
+  }
  });
 
- document.getElementById("resultadoParejas").textContent =
- "Resultado: " + puntos + " de 3 asociaciones correctas.";
+ document.getElementById("resultadoAsociaciones").textContent =
+ "Resultado: " + puntos + " de " + parejas.length +
+ " asociaciones correctas.";
 }
 
-
-// =====================================
+// ======================================
 // 4. MEMORIA EPISÓDICA
-// =====================================
+// ======================================
 
-const historiaTexto =
- "María salió de su casa el sábado por la mañana. " +
- "Caminó hasta el mercado del centro y compró tres manzanas. " +
- "Después regresó a casa para preparar el desayuno.";
+function iniciarHistoria() {
+ const historia = niveles[nivelActual].historia;
 
-function mostrarHistoria() {
+ document.getElementById("textoHistoria").textContent =
+ historia.texto;
 
- document.getElementById("historia").textContent =
- historiaTexto;
+ document.getElementById("preguntasHistoria").innerHTML =
+ historia.preguntas.map((p,i) =>
+  "<p>" + p.pregunta + "</p>" +
+  '<input id="historia' + i + '" placeholder="Tu respuesta">'
+ ).join("");
+
+ document.getElementById("resultadoHistoria").textContent =
+ "Lee la historia con atención.";
 }
 
 function ocultarHistoria() {
-
- document.getElementById("historia").textContent =
+ document.getElementById("textoHistoria").textContent =
  "Intenta recordar los detalles de la historia.";
 }
 
 function evaluarHistoria() {
+ const preguntas = niveles[nivelActual].historia.preguntas;
+ let puntos = 0;
 
- const respuestas = [
- document.getElementById("historia1").value.trim().toLowerCase(),
- document.getElementById("historia2").value.trim().toLowerCase(),
- document.getElementById("historia3").value.trim().toLowerCase()
- ];
-
- const correctas = [
- respuestas[0] === "maría" || respuestas[0] === "maria",
- respuestas[1] === "mercado" ||
- respuestas[1] === "mercado del centro",
- respuestas[2] === "manzanas" ||
- respuestas[2] === "tres manzanas"
- ];
-
- const puntos = correctas.filter(Boolean).length;
+ preguntas.forEach((p,i) => {
+  const campo = document.getElementById("historia" + i);
+  if(campo && normalizar(campo.value) === normalizar(p.respuesta)) {
+   puntos++;
+  }
+ });
 
  document.getElementById("resultadoHistoria").textContent =
- "Recordaste " + puntos + " de 3 detalles.";
+ "Recordaste " + puntos + " de " + preguntas.length +
+ " detalles de la historia.";
 }
 
-
-// =====================================
+// ======================================
 // 5. MEMORIA DE RECONOCIMIENTO
-// =====================================
+// ======================================
 
-const elementosObjetivo = [
- "Manzana",
- "Reloj",
- "Montaña",
- "Zapato"
-];
+function mezclar(lista) {
+ const copia = [...lista];
 
-const elementosOpciones = [
- "Manzana",
- "Reloj",
- "Montaña",
- "Zapato",
- "Avión",
- "Espejo",
- "Camisa",
- "Teléfono"
-];
+ for(let i=copia.length-1;i>0;i--) {
+  const j = Math.floor(Math.random()*(i+1));
+  [copia[i],copia[j]] = [copia[j],copia[i]];
+ }
 
-function mostrarReconocimiento() {
+ return copia;
+}
+
+function iniciarReconocimiento() {
+ const nivel = niveles[nivelActual];
 
  document.getElementById("elementosReconocimiento").textContent =
- elementosObjetivo.join(" · ");
+ nivel.reconocimiento.join(" · ");
+
+ const opciones = mezclar([
+  ...nivel.reconocimiento,
+  ...nivel.distractores
+ ]);
 
  document.getElementById("opcionesReconocimiento").innerHTML =
- elementosOpciones.map((elemento,i) =>
- '<label style="display:block;margin:8px 0;">' +
- '<input type="checkbox" value="' + elemento +
- '" style="width:auto;margin-right:8px;">' +
- elemento +
- '</label>'
+ opciones.map(elemento =>
+  '<label><input type="checkbox" value="' + elemento + '">' +
+  elemento + '</label>'
  ).join("");
+
+ document.getElementById("resultadoReconocimiento").textContent =
+ "Observa los elementos. Después ocúltalos y realiza tu selección.";
 }
 
 function ocultarReconocimiento() {
-
  document.getElementById("elementosReconocimiento").textContent =
- "Intenta reconocer los elementos originales.";
-
+ "Selecciona los elementos que recuerdes.";
 }
 
 function evaluarReconocimiento() {
+ const correctos = niveles[nivelActual].reconocimiento;
 
  const seleccionados = Array.from(
- document.querySelectorAll(
- "#opcionesReconocimiento input:checked"
- )
+  document.querySelectorAll(
+   "#opcionesReconocimiento input:checked"
+  )
  ).map(x => x.value);
 
- let puntos = 0;
-
- elementosObjetivo.forEach(elemento => {
- if(seleccionados.includes(elemento)) {
- puntos++;
- }
- });
-
- const errores = seleccionados.filter(
- elemento => !elementosObjetivo.includes(elemento)
+ const aciertos = seleccionados.filter(
+  x => correctos.includes(x)
  ).length;
 
+ const errores = seleccionados.filter(
+  x => !correctos.includes(x)
+ ).length;
+
+ const puntuacion = Math.max(0, aciertos - errores);
+
  document.getElementById("resultadoReconocimiento").textContent =
- "Elementos correctos: " + puntos + " de 4. " +
- "Selecciones incorrectas: " + errores + ".";
+ "Aciertos: " + aciertos + ". Errores: " + errores +
+ ". Resultado neto: " + puntuacion + ".";
 }
 
-
-// =====================================
+// ======================================
 // 6. MEMORIA SEMÁNTICA
-// =====================================
+// ======================================
 
-const categorias = {
- frutas: [
- "manzana","pera","plátano","platano",
- "naranja","uva","mango","fresa"
- ],
+function iniciarSemantica() {
+ const categorias = niveles[nivelActual].categorias;
 
- transportes: [
- "automóvil","automovil","coche","tren",
- "avión","avion","autobús","autobus",
- "bicicleta","barco"
- ],
+ document.getElementById("categoriasSemanticas").innerHTML =
+ categorias.map((c,i) =>
+  "<p><strong>" + c.nombre + ":</strong></p>" +
+  '<input id="categoria' + i +
+  '" placeholder="Separa tus respuestas con comas">'
+ ).join("");
 
- instrumentos: [
- "piano","guitarra","violín","violin",
- "batería","bateria","flauta",
- "trompeta","arpa"
- ]
-};
+ document.getElementById("resultadoSemantica").textContent =
+ "Escribe elementos para cada categoría.";
+}
 
-function evaluarCategorias() {
-
- const entradas = {
- frutas: document.getElementById("frutas").value,
- transportes: document.getElementById("transportes").value,
- instrumentos: document.getElementById("instrumentos").value
- };
+function evaluarSemantica() {
+ const categorias = niveles[nivelActual].categorias;
 
  let total = 0;
+ let detalles = [];
 
- Object.keys(entradas).forEach(categoria => {
+ categorias.forEach((categoria,i) => {
+  const campo = document.getElementById("categoria" + i);
 
- const respuestas = entradas[categoria]
- .toLowerCase()
- .split(",")
- .map(x => x.trim())
- .filter(Boolean);
+  if(!campo) return;
 
- const correctas = respuestas.filter(
- respuesta => categorias[categoria].includes(respuesta)
- );
+  const respuestas = campo.value.split(",")
+   .map(normalizar)
+   .filter(Boolean);
 
- total += [...new Set(correctas)].length;
+  const correctas = [...new Set(respuestas.filter(
+   r => categoria.correctas.includes(r)
+  ))];
 
+  total += correctas.length;
+
+  detalles.push(
+   categoria.nombre + ": " + correctas.length
+  );
  });
 
- document.getElementById("resultadoCategorias").textContent =
- "Has escrito " + total +
- " elementos reconocidos dentro de las categorías propuestas.";
+ document.getElementById("resultadoSemantica").textContent =
+ "Elementos válidos: " + total + ". " +
+ detalles.join(" | ") + ".";
 }
 
-
-// =====================================
+// ======================================
 // ATENCIÓN
-// =====================================
+// ======================================
 
 function comprobarAtencion() {
-
- const respuesta =
- document.getElementById("respuestaAtencion").value;
+ const respuesta = document.getElementById("respuestaAtencion").value;
 
  document.getElementById("resultadoAtencion").textContent =
  respuesta === "4"
  ? "¡Correcto! Hay cuatro letras A."
- : "Inténtalo nuevamente. Cuenta con calma.";
+ : "Inténtalo nuevamente.";
 }
 
-
-// =====================================
+// ======================================
 // LENGUAJE
-// =====================================
+// ======================================
 
 function comprobarAnimales() {
+ const texto = document.getElementById("animales").value.trim();
 
- const texto = document
- .getElementById("animales")
- .value
- .trim();
-
- const lista = texto
- .split(",")
+ const lista = texto.split(",")
  .map(x => x.trim())
  .filter(Boolean);
 
@@ -955,15 +894,12 @@ function comprobarAnimales() {
  " respuestas. Revisa si todos son animales.";
 }
 
-
-// =====================================
+// ======================================
 // CÁLCULO
-// =====================================
+// ======================================
 
 function comprobarCalculo() {
-
- const respuesta =
- document.getElementById("calculo").value;
+ const respuesta = document.getElementById("calculo").value;
 
  document.getElementById("resultadoCalculo").textContent =
  respuesta === "63"
@@ -971,13 +907,11 @@ function comprobarCalculo() {
  : "Vuelve a intentarlo.";
 }
 
-
-// =====================================
+// ======================================
 // FUNCIONES EJECUTIVAS
-// =====================================
+// ======================================
 
 function mostrarSecuencia() {
-
  document.getElementById("ejecutivas").innerHTML =
  "1. Calentar el agua.<br>" +
  "2. Colocar la bolsita de té en una taza.<br>" +
@@ -986,41 +920,34 @@ function mostrarSecuencia() {
  "5. Retirar la bolsita y servir.";
 }
 
-
-// =====================================
+// ======================================
 // ORIENTACIÓN
-// =====================================
+// ======================================
 
 function comprobarOrientacion() {
+ const anio = document.getElementById("anio").value;
 
- const anio =
- document.getElementById("anio").value;
-
- const mes =
- document.getElementById("mes").value
- .trim()
- .toLowerCase();
+ const mes = normalizar(
+  document.getElementById("mes").value
+ );
 
  const fecha = new Date();
 
  const anioCorrecto = fecha.getFullYear();
 
- const mesCorrecto = fecha
- .toLocaleDateString("es-MX",{month:"long"})
- .toLowerCase();
+ const mesCorrecto = fecha.toLocaleDateString(
+  "es-MX",{month:"long"}
+ ).toLowerCase();
 
  document.getElementById("resultadoOrientacion").textContent =
  "Año: " +
- (Number(anio) === anioCorrecto
- ? "correcto."
- : "revisar respuesta.") +
+ (Number(anio) === anioCorrecto ? "correcto." : "revisar respuesta.") +
  " Mes: " +
- (mes === mesCorrecto
- ? "correcto."
- : "revisar respuesta.");
+ (mes === mesCorrecto ? "correcto." : "revisar respuesta.");
 }
 
 </script>
 
 </body>
 </html>
+
